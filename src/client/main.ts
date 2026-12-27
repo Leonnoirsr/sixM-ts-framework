@@ -1,5 +1,13 @@
-// Client-side resource logic (TypeScript → Luau)
+import { boot } from "@core/boot";
+import { command } from "@client/command";
+import { setupNui } from "@client/nui";
 
-register_command("ping", () => {
-  ui.notify("Pong from TypeScript!");
+boot([]);
+setupNui();
+
+command("ping", {
+  help: "Check that the TypeScript resource is running",
+  run(ctx) {
+    ctx.reply("Pong");
+  },
 });

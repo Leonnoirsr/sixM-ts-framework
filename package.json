@@ -1,13 +1,16 @@
 {
   "name": "sixm-ts-framework",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "Write SixM resources in TypeScript (transpiled to Luau) with a React NUI frontend",
   "scripts": {
+    "dev": "node dev.mjs",
+    "dev:nui": "vite --config vite.nui.config.ts",
     "build": "node build.mjs",
     "build:nui": "vite build --config vite.nui.config.ts",
-    "build:luau": "tstl"
+    "build:luau": "tstl -p tsconfig.client.json && tstl -p tsconfig.server.json",
+    "typecheck": "tsc -p tsconfig.client.json --noEmit && tsc -p tsconfig.server.json --noEmit && tsc -p src/nui/tsconfig.json --noEmit"
   },
   "dependencies": {
     "react": "^19.0.0",
@@ -17,8 +20,8 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.0",
-    "typescript": "^5.6.0",
-    "typescript-to-lua": "^1.37.0",
+    "typescript": "6.0.2",
+    "typescript-to-lua": "1.37.6",
     "vite": "^6.0.0"
   }
 }

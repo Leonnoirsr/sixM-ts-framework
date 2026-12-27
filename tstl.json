@@ -1,7 +1,0 @@
-{
-  "luaTarget": "Luau",
-  "noHeader": true,
-  "sourceMapTraceback": false,
-  "luaLibImport": "none",
-  "noImplicitSelf": true
-}

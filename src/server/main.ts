@@ -1,6 +1,6 @@
-// Server-side resource logic (TypeScript → Luau)
-// push repo
+import { boot } from "@core/boot";
+import { log } from "@core/log";
 
-net_on("example:event", (src: number) => {
-  print(`[server] Event from player ${src}`);
-});
+boot([]);
+
+log.info("server", "ready");

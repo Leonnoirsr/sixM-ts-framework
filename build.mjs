@@ -1,6 +1,7 @@
 import { execSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, rmSync } from "node:fs";
 import { resolve } from "node:path";
+import { writeManifest } from "./scripts/manifest.mjs";
 
 const root = resolve(process.cwd());
 const dist = resolve(root, "dist");
@@ -11,20 +12,14 @@ function run(cmd) {
 }
 
 console.log("Building...\n");
-run("npx tstl");
-run("npx vite build --config vite.nui.config.ts");
 
+rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist, { recursive: true });
 
-writeFileSync(resolve(dist, "resource.toml"), `
-name = "sixm-ts-framework"
-version = "0.2.0"
+run("npx tstl -p tsconfig.client.json");
+run("npx tstl -p tsconfig.server.json");
+run("npx vite build --config vite.nui.config.ts");
 
-client_scripts = ["client.luau"]
-server_scripts = ["server.luau"]
-
-ui_page = "nui/index.html"
-files = ["nui/index.html", "nui/**/*"]
-`.trim());
+writeManifest(dist);
 
 console.log("\nDone. Resource in ./dist");

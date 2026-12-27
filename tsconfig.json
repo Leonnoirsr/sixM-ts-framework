@@ -5,11 +5,18 @@
     "moduleResolution": "bundler",
     "strict": true,
     "jsx": "react-jsx",
-    "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "types": ["sixm"],
-    "outDir": "./dist"
+    "noEmit": true,
+    "lib": ["ESNext", "DOM"],
+    "types": ["vite/client"],
+    "paths": {
+      "@core/*": ["./src/core/*"],
+      "@client/*": ["./src/client/*"],
+      "@server/*": ["./src/server/*"],
+      "@shared/*": ["./src/shared/*"],
+      "@nui/*": ["./src/nui/src/*"]
+    }
   },
-  "include": ["src/**/*", "types/**/*"]
+  "include": ["src/**/*", "types/shared.d.ts", "types/editor.d.ts"]
 }

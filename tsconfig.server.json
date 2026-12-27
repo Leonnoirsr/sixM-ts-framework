@@ -1,0 +1,37 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "strict": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "lib": ["ESNext"],
+    "types": [],
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "paths": {
+      "@core/*": ["./src/core/*"],
+      "@server/*": ["./src/server/*"],
+      "@shared/*": ["./src/shared/*"]
+    }
+  },
+  "include": [
+    "src/server/**/*",
+    "src/core/**/*",
+    "src/shared/**/*",
+    "src/modules/**/server/**/*",
+    "src/modules/**/shared/**/*",
+    "types/shared.d.ts",
+    "types/server.d.ts"
+  ],
+  "tstl": {
+    "luaTarget": "Luau",
+    "extension": ".luau",
+    "noHeader": true,
+    "sourceMapTraceback": true,
+    "luaLibImport": "require",
+    "noImplicitSelf": true,
+    "noImplicitGlobalVariables": true,
+    "luaBundle": "server.luau",
+    "luaBundleEntry": "src/server/main.ts"
+  }
+}

@@ -1,32 +1,22 @@
-import { useState } from "react";
-import { useNuiEvent } from "./hooks/useNuiEvent";
+import { Panel } from "./components/Panel";
+import { useNuiVisible } from "./lib/useNuiVisible";
 
 export default function App() {
-  const [visible, setVisible] = useState(false);
-  const [message, setMessage] = useState("NUI ready");
+  const preview = useNuiVisible("preview");
 
-  useNuiEvent<{ message: string }>("show", (data) => {
-    setMessage(data.message);
-    setVisible(true);
-  });
+  if (import.meta.env.DEV) {
+    if (!preview.visible) {
+      return null;
+    }
 
-  useNuiEvent("hide", () => setVisible(false));
+    return (
+      <div className="preview">
+        <Panel title="NUI preview" onClose={() => void preview.close()}>
+          Add feature panels in <code>src/nui/src/App.tsx</code>.
+        </Panel>
+      </div>
+    );
+  }
 
-  if (!visible) return null;
-
-  return (
-    <div style={{
-      position: "fixed",
-      top: "50%",
-      left: "50%",
-      transform: "translate(-50%, -50%)",
-      background: "rgba(0,0,0,0.8)",
-      color: "white",
-      padding: "20px",
-      borderRadius: "8px",
-      fontFamily: "system-ui, sans-serif",
-    }}>
-      {message}
-    </div>
-  );
+  return null;
 }
