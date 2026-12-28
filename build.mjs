@@ -1,10 +1,17 @@
 import { execSync } from "node:child_process";
-import { mkdirSync, rmSync } from "node:fs";
+import { cpSync, mkdirSync, rmSync } from "node:fs";
 import { resolve } from "node:path";
 import { writeManifest } from "./scripts/manifest.mjs";
 
 const root = resolve(process.cwd());
 const dist = resolve(root, "dist");
+const serverResource = resolve(
+  root,
+  "..",
+  "sixm-server-p11",
+  "resources",
+  "sixm-ts-framework",
+);
 
 function run(cmd) {
   console.log(`> ${cmd}`);
@@ -22,4 +29,9 @@ run("npx vite build --config vite.nui.config.ts");
 
 writeManifest(dist);
 
+mkdirSync(serverResource, { recursive: true });
+cpSync(dist, serverResource, { recursive: true });
+
 console.log("\nDone. Resource in ./dist");
+console.log("Copied to", serverResource);
+console.log("In the SixM server console: restart sixm-ts-framework");

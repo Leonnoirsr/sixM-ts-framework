@@ -24,6 +24,7 @@ interface ServerPlayer {
   pos?: { x: number; y: number; z: number };
   heading?: number;
   ping?: number;
+  weapon?: string;
 }
 
 declare function me(): { id: number; name: string } | null;
@@ -202,6 +203,11 @@ declare function RegisterNUICallback(
 ): void;
 
 declare function notice(id: number, text: string): void;
+declare function give_weapon(
+  id: number,
+  name: string,
+  opts?: { select?: boolean },
+): void;
 declare function kick(id: number, reason?: string): boolean;
 declare function is_admin(id: number): boolean;
 declare function set_zone(id: number, zone: number): boolean;
@@ -292,6 +298,11 @@ type HttpCallback = (
   headers: Record<string, string>,
   err?: string,
 ) => void;
+
+/** @noSelf */
+declare namespace random {
+  function token(bytes?: number): string;
+}
 
 /** @noSelf */
 declare namespace http {

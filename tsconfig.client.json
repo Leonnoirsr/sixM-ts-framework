@@ -27,7 +27,7 @@
     "luaTarget": "Luau",
     "extension": ".luau",
     "noHeader": true,
-    "sourceMapTraceback": true,
+    "sourceMapTraceback": false,
     "luaLibImport": "require",
     "noImplicitSelf": true,
     "noImplicitGlobalVariables": true,
